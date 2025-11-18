@@ -1,8 +1,18 @@
-# Nhập số tiền vnd
-so_tien_vnd = float(input("Nhập số tiền bằng VNĐ: "))
-# Tỷ giá
-ty_gia_usd_vnd = 24500
-# Chuyển đổi vnd sang usd
-so_tien_usd = so_tien_vnd / ty_gia_usd_vnd
-#in kết quả, làm tròn đến 2 chữ số thập phân
-print(f"{so_tien_vnd} VNĐ tương đương với {so_tien_usd:.2f} USD")
+# Nhập số n từ người dùng
+n = int(input("Nhập số nguyên n: "))
+print(f"Các số nguyên tố nhỏ hơn {n} là:")
+# Kiểm tra nếu n nhỏ hơn hoặc bằng 2, vì không có số nguyên tố nào nhỏ hơn
+if n <= 2:
+    print("Không có số nguyên tố nào thoả mãn.")
+else:
+    # Vòng lặp ngoài duyệt qua các số từ 2 đến n-1
+    for so in range(2, n):
+        a = True
+        for i in range(2, int(so**0.5) + 1):
+            # Nếu so chia hết cho bất kỳ số nào ngoài 1 và chính nó
+            if (so % i) == 0:
+                a = False 
+                break # Thoát khỏi vòng lặp trong ngay lập tức
+        if a:
+            print(so)
+

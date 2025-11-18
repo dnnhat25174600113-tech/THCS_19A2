@@ -1,10 +1,11 @@
-gia_san_pham = float(input("Nhập giá sản phẩm: "))
-so_luong = int(input("Nhập số lượng mua: "))
-# Tính tổng chi phí ban đầu
-tong_chi_phi_truoc_thue = gia_san_pham * so_luong
-# Tính thuế VAT (10%)
-thue_vat = tong_chi_phi_truoc_thue * 0.10
-# Tính tổng tiền phải trả (bao gồm thuế)
-tong_tien_tra = tong_chi_phi_truoc_thue + thue_vat
-# In kết quả, làm tròn đến 2 chữ số thập phân
-print(f"Tổng tiền phải trả là: {tong_tien_tra:.2f}")
+# Nhập vào 1 số 
+so_nhap = int(input("Nhập vào 1 số: "))
+# VIết điều kiện để biết đâu là số chính phương
+if so_nhap < 0 :
+    print("Số nhập không phải là số chính phương vì nó âm ")
+else :
+    can_bac_hai = so_nhap ** 0.5
+    if can_bac_hai == int(can_bac_hai) :
+        print("Số nhập là số chính phương")
+    else :
+        print("Số nhập không phải là số chính phương")
