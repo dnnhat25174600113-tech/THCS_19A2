@@ -1,17 +1,19 @@
-def giai_phuong_trinh_bac_nhat(a, b):
-  # 1. Trường hợp a = 0
-  if a == 0:
-    # Phương trình trở thành 0*x + b = 0
-    if b == 0:
-      print("Phương trình có VÔ SỐ NGHIỆM.")
-    else: # b != 0
-      print("Phương trình VÔ NGHIỆM.")
-  # 2. Trường hợp a != 0
-  else:
-    # Phương trình có nghiệm duy nhất: x = -b/a
-    nghiem = -b / a
-    print(nghiem)
-x1= float(input("Nhập số x: "))
-y1= float(input("Nhập số y: "))
-tong_nghiem =giai_phuong_trinh_bac_nhat(x1,y1)
-print(tong_nghiem)
+def tim_tu_ngan_nhat(chuoi, n):
+    ket_qua = []
+    tu_hien_tai = ""
+    chuoi = chuoi + " " 
+    for ky_tu in chuoi:
+        tu = ('A' <= ky_tu <= 'Z') or \
+                ('a' <= ky_tu <= 'z') or \
+                ('0' <= ky_tu <= '9')
+        if tu:
+            tu_hien_tai = tu_hien_tai + ky_tu
+        else:
+            if tu_hien_tai and len(tu_hien_tai) > n:
+                ket_qua.append(tu_hien_tai)
+            if tu_hien_tai:
+                tu_hien_tai = ""
+    return ket_qua
+chuoi_nhap = input("Chuỗi: ")
+n_nhap = int(input("N: "))
+print(tim_tu_ngan_nhat(chuoi_nhap, n_nhap))

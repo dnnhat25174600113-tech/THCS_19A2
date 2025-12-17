@@ -1,25 +1,14 @@
-import math
-def la_so_nguyen_to(n):
-  if n <= 1:
-    return False
-  for i in range(2, int(math.sqrt(n)) + 1):
-    if n % i == 0:
-      return False  
-  return True 
-def in_so_nguyen_to_trong_khoang(a, b):
-  print(a, b)
-  bat_dau = min(a, b)
-  ket_thuc = max(a, b)
-  so_nguyen_to_tim_thay = []
-  for n in range(bat_dau, ket_thuc + 1):
-    if la_so_nguyen_to(n):
-      so_nguyen_to_tim_thay.append(n)
-  if so_nguyen_to_tim_thay:
-    print(so_nguyen_to_tim_thay)
-  else:
-    print("Không có số nguyên tố nào trong khoảng này.")
-n1 = float(input("Nhập vào số n: "))
-a1 = int(input("Nhập vào số a: "))
-b1 = int(input("Nhập vào số b: "))
-print(la_so_nguyen_to(n1))
-print(in_so_nguyen_to_trong_khoang(a1,b1))
+def tinh_tong_chan_le(danh_sach):
+    tong_chan = 0
+    tong_le = 0
+    for so in danh_sach:
+        if so % 2 == 0:
+            tong_chan = tong_chan + so
+        else:
+            tong_le = tong_le + so
+    return tong_chan, tong_le
+danh_sach_so = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+tong_chan, tong_le = tinh_tong_chan_le(danh_sach_so)
+print(f"Danh sách: {danh_sach_so}")
+print(f"Tổng các số chẵn: {tong_chan}")
+print(f"Tổng các số lẻ: {tong_le}")
